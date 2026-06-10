@@ -13,6 +13,32 @@ add_user.add_argument(
 list_users = subparsers.add_parser(
     "list-users"
 )
+# add-project
+
+add_project = subparsers.add_parser(
+    "add-project"
+)
+
+add_project.add_argument(
+    "--user",
+    required=True
+)
+
+add_project.add_argument(
+    "--title",
+    required=True
+)
+
+# list-projects
+
+list_projects = subparsers.add_parser(
+    "list-projects"
+)
+
+list_projects.add_argument(
+    "--user",
+    required=True
+)
 
 args = parser.parse_args()
 
@@ -36,3 +62,42 @@ elif args.command == "list-users":
 
     for user in data["users"]:
         print(user["name"])
+elif args.command == "add-project":
+
+    data = load_data()
+
+    for user in data["users"]:
+
+        if user["name"] == args.user:
+
+            user["projects"].append({
+                "title": args.title,
+                "tasks": []
+            })
+
+            save_data(data)
+
+            print(
+                f"Project '{args.title}' added"
+            )
+
+            break
+elif args.command == "list-projects":
+
+    data = load_data()
+
+    for user in data["users"]:
+
+        if user["name"] == args.user:
+
+            print(
+                f"\n{user['name']}'s Projects:"
+            )
+
+            for project in user["projects"]:
+
+                print(
+                    f"- {project['title']}"
+                )
+
+            break
