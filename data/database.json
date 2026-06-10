@@ -9,6 +9,10 @@
                         {
                             "title": "Build CLI structure",
                             "completed": true
+                        },
+                        {
+                            "title": "Build CLI structure",
+                            "completed": false
                         }
                     ]
                 }

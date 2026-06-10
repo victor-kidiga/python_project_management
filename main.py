@@ -1,5 +1,8 @@
 import argparse
 from services.storage import load_data, save_data
+from rich.console import Console
+
+console = Console()
 parser = argparse.ArgumentParser()
 
 subparsers = parser.add_subparsers(dest="command")
@@ -83,14 +86,14 @@ if args.command == "add-user":
 
     save_data(data)
 
-    print(f"User {args.name} added")
+    console.print(f"[green]User {args.name} added[/green]")
 
 elif args.command == "list-users":
 
     data = load_data()
 
     for user in data["users"]:
-        print(user["name"])
+        console.print(f"- {user['name']}")
 elif args.command == "add-project":
 
     data = load_data()
@@ -106,9 +109,7 @@ elif args.command == "add-project":
 
             save_data(data)
 
-            print(
-                f"Project '{args.title}' added"
-            )
+            console.print(f"[green]Project '{args.title}' added[/green]")
 
             break
 elif args.command == "list-projects":
@@ -119,14 +120,14 @@ elif args.command == "list-projects":
 
         if user["name"] == args.user:
 
-            print(
+            console.print(
                 f"\n{user['name']}'s Projects:"
             )
 
             for project in user["projects"]:
 
-                print(
-                    f"- {project['title']}"
+                console.print(
+                    f"[green]- {project['title']}[/green]"
                 )
 
             break
@@ -147,7 +148,7 @@ elif args.command == "add-task":
 
                 save_data(data)
 
-                print("Task added successfully")
+                console.print("[green]Task added successfully[/green]")
 
                 break
 elif args.command == "complete-task":
@@ -168,6 +169,6 @@ elif args.command == "complete-task":
 
                         save_data(data)
 
-                        print("Task marked as complete")
+                        console.print("[green]Task marked as complete[/green]")
 
                         break
