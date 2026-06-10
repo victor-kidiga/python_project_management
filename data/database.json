@@ -5,7 +5,12 @@
             "projects": [
                 {
                     "title": "CLI Tool",
-                    "tasks": []
+                    "tasks": [
+                        {
+                            "title": "Build CLI structure",
+                            "completed": true
+                        }
+                    ]
                 }
             ]
         },

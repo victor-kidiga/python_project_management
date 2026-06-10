@@ -39,6 +39,35 @@ list_projects.add_argument(
     "--user",
     required=True
 )
+# add-task
+add_task = subparsers.add_parser(
+    "add-task"
+)
+
+add_task.add_argument(
+    "--project",
+    required=True
+)
+
+add_task.add_argument(
+    "--title",
+    required=True
+)
+
+# complete-task
+complete_task = subparsers.add_parser(
+    "complete-task"
+)
+
+complete_task.add_argument(
+    "--project",
+    required=True
+)
+
+complete_task.add_argument(
+    "--task",
+    required=True
+)
 
 args = parser.parse_args()
 
@@ -101,3 +130,44 @@ elif args.command == "list-projects":
                 )
 
             break
+elif args.command == "add-task":
+
+    data = load_data()
+
+    for user in data["users"]:
+
+        for project in user["projects"]:
+
+            if project["title"] == args.project:
+
+                project["tasks"].append({
+                    "title": args.title,
+                    "completed": False
+                })
+
+                save_data(data)
+
+                print("Task added successfully")
+
+                break
+elif args.command == "complete-task":
+
+    data = load_data()
+
+    for user in data["users"]:
+
+        for project in user["projects"]:
+
+            if project["title"] == args.project:
+
+                for task in project["tasks"]:
+
+                    if task["title"] == args.task:
+
+                        task["completed"] = True
+
+                        save_data(data)
+
+                        print("Task marked as complete")
+
+                        break
