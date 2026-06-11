@@ -1,0 +1,436 @@
+# Project Management CLI Tool
+
+## Overview
+
+The Project Management CLI Tool is a Python command-line application that allows administrators to manage users, projects, and tasks from the terminal.
+
+The application demonstrates:
+
+- Object-Oriented Programming (OOP)
+- Command-Line Interfaces (CLI) using `argparse`
+- JSON file persistence
+- Modular Python project structure
+- Data relationships (Users → Projects → Tasks)
+
+### Data Structure
+
+The system follows a hierarchical structure:
+
+```text
+User
+ ├── Project
+ │     ├── Task
+ │     ├── Task
+ │
+ ├── Project
+       ├── Task
+```
+
+Example:
+
+```text
+Alex
+ ├── CLI Tool
+ │     ├── Setup Project Structure
+ │     ├── Implement CLI Commands
+ │
+ ├── Website App
+       ├── Design Homepage
+       ├── Add CSS Styling
+```
+
+---
+
+# Features
+
+- Create users
+- Create projects for specific users
+- Create tasks for projects
+- Mark tasks as completed
+- Update users, projects, and tasks
+- Delete users, projects, and tasks
+- View projects assigned to users
+- Store all data in JSON format
+- Persist data between application runs
+
+---
+
+# Technologies Used
+
+- Python 3.10+
+- argparse
+- json
+- rich
+
+---
+
+# Project Structure
+
+```text
+project-management-cli/
+│
+├── data/
+│   └── database.json
+│
+├── models/
+│   ├── user.py
+│   ├── project.py
+│   └── task.py
+│
+├── services/
+│   ├── storage.py
+│   └── utils.py
+│
+├── tests/
+│   ├── test_user.py
+│   ├── test_project.py
+│   └── test_task.py
+│
+├── main.py
+├── requirements.txt
+└── README.md
+```
+
+---
+
+# Installation
+
+
+
+
+# Running the Application
+
+All commands are executed from the project root directory.
+
+```bash
+python3 main.py <command>
+```
+
+---
+
+# User Commands
+
+## Add User
+
+Creates a new user.
+
+```bash
+python3 main.py add-user --name Alex --email alex@gmail.com
+```
+
+Output:
+
+```text
+User Alex created
+```
+
+---
+
+## Update User
+
+Updates a user's email address.
+
+```bash
+python3 main.py update-user --name Alex --email alex_new@gmail.com
+```
+
+Output:
+
+```text
+User updated
+```
+
+---
+
+## Delete User
+
+Deletes a user and all associated projects/tasks.
+
+```bash
+python3 main.py delete-user --name Alex
+```
+
+Output:
+
+```text
+User deleted
+```
+
+---
+
+# Project Commands
+
+## Add Project
+
+Adds a project to an existing user.
+
+```bash
+python3 main.py add-project \
+--user Alex \
+--title "CLI Tool" \
+--description "Python CLI Application" \
+--due_date 2026-01-01
+```
+
+Output:
+
+```text
+Project 'CLI Tool' added
+```
+
+---
+
+## List Projects
+
+Displays all projects assigned to a user.
+
+```bash
+python3 main.py list-projects --user Alex
+```
+
+Output:
+
+```text
+Alex Projects:
+- CLI Tool (2026-01-01)
+- Website App (2026-02-01)
+```
+
+---
+
+## Update Project
+
+Updates project information.
+
+```bash
+python3 main.py update-project \
+--project "CLI Tool" \
+--description "Updated Description" \
+--due_date 2026-06-01
+```
+
+Output:
+
+```text
+Project updated
+```
+
+---
+
+## Delete Project
+
+Deletes a project from a user.
+
+```bash
+python3 main.py delete-project \
+--user Alex \
+--title "CLI Tool"
+```
+
+Output:
+
+```text
+Project deleted
+```
+
+---
+
+# Task Commands
+
+## Add Task
+
+Adds a task to an existing project.
+
+```bash
+python3 main.py add-task \
+--project "CLI Tool" \
+--title "Implement CLI Commands"
+```
+
+Output:
+
+```text
+Task added
+```
+
+---
+
+## Complete Task
+
+Marks a task as completed.
+
+```bash
+python3 main.py complete-task \
+--project "CLI Tool" \
+--task "Implement CLI Commands"
+```
+
+Output:
+
+```text
+Task completed
+```
+
+---
+
+## Update Task
+
+Updates task status.
+
+```bash
+python3 main.py update-task \
+--project "CLI Tool" \
+--task "Implement CLI Commands" \
+--status done
+```
+
+Output:
+
+```text
+Task updated
+```
+
+---
+
+## Delete Task
+
+Deletes a task from a project.
+
+```bash
+python3 main.py delete-task \
+--project "CLI Tool" \
+--task "Implement CLI Commands"
+```
+
+Output:
+
+```text
+Task deleted
+```
+
+---
+
+# Example Workflow
+
+### 1. Create User
+
+```bash
+python3 main.py add-user --name Alex --email alex@gmail.com
+```
+
+### 2. Add Project
+
+```bash
+python3 main.py add-project \
+--user Alex \
+--title "CLI Tool" \
+--description "Project Management Application" \
+--due_date 2026-01-01
+```
+
+### 3. Add Task
+
+```bash
+python3 main.py add-task \
+--project "CLI Tool" \
+--title "Setup Project Structure"
+```
+
+### 4. Complete Task
+
+```bash
+python3 main.py complete-task \
+--project "CLI Tool" \
+--task "Setup Project Structure"
+```
+
+### 5. View Projects
+
+```bash
+python3 main.py list-projects --user Alex
+```
+
+---
+
+# Data Storage
+
+All application data is stored in:
+
+```text
+data/database.json
+```
+
+Example:
+
+```json
+{
+    "users": [
+        {
+            "name": "Alex",
+            "email": "alex@gmail.com",
+            "projects": [
+                {
+                    "title": "CLI Tool",
+                    "description": "Project Management Application",
+                    "due_date": "2026-01-01",
+                    "tasks": [
+                        {
+                            "title": "Setup Project Structure",
+                            "status": "done"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+```
+
+---
+
+# Running Tests
+
+Run all tests:
+
+```bash
+PYTHONPATH=. python3 -m pytest
+```
+
+Run a specific test file:
+
+```bash
+PYTHONPATH=. python3 -m pytest tests/test_user.py
+```
+
+---
+
+# Known Limitations
+
+- No authentication system
+- No graphical user interface (GUI)
+- Tasks are identified by title only
+- Data is stored locally in JSON
+
+---
+
+# Learning Outcomes Demonstrated
+
+This project demonstrates:
+
+- Object-Oriented Programming
+- Classes and Objects
+- Relationships between classes
+- File I/O with JSON
+- Exception Handling
+- Modular Programming
+- Command-Line Interfaces
+- Software Testing
+- Git and GitHub workflow
+
+---
+
+# Author
+
+Victor Kidiga
+
+Python Project Management CLI Tool – Summative Lab

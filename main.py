@@ -1,174 +1,188 @@
 import argparse
+from rich import print
 from services.storage import load_data, save_data
-from rich.console import Console
-
-console = Console()
-parser = argparse.ArgumentParser()
-
-subparsers = parser.add_subparsers(dest="command")
-
-add_user = subparsers.add_parser("add-user")
-
-add_user.add_argument(
-    "--name",
-    required=True
-)
-list_users = subparsers.add_parser(
-    "list-users"
-)
-# add-project
-
-add_project = subparsers.add_parser(
-    "add-project"
-)
-
-add_project.add_argument(
-    "--user",
-    required=True
-)
-
-add_project.add_argument(
-    "--title",
-    required=True
-)
-
-# list-projects
-
-list_projects = subparsers.add_parser(
-    "list-projects"
-)
-
-list_projects.add_argument(
-    "--user",
-    required=True
-)
-# add-task
-add_task = subparsers.add_parser(
-    "add-task"
-)
-
-add_task.add_argument(
-    "--project",
-    required=True
-)
-
-add_task.add_argument(
-    "--title",
-    required=True
-)
-
-# complete-task
-complete_task = subparsers.add_parser(
-    "complete-task"
-)
-
-complete_task.add_argument(
-    "--project",
-    required=True
-)
-
-complete_task.add_argument(
-    "--task",
-    required=True
-)
-
-args = parser.parse_args()
+from services.utils import find_user, find_project
 
 
-if args.command == "add-user":
+def main():
+    parser = argparse.ArgumentParser(
+        description="Project Management CLI - manage users, projects, and tasks from the terminal.",
+        epilog=(
+            "Examples:\n"
+            "  python main.py add-user --name Alice --email alice@example.com\n"
+            "  python main.py add-project --user Alice --title 'App' --description 'Build app' --due_date 2026-12-31\n"
+            "  python main.py add-task --project 'App' --title 'Design UI'\n"
+            "  python main.py complete-task --project 'App' --task 'Design UI'\n"
+            "  python main.py list-projects --user Alice\n"
+        ),
+        formatter_class=argparse.RawTextHelpFormatter,
+    )
+    sub = parser.add_subparsers(dest="command")
 
-    data = load_data()
+    # ---------------- USERS ----------------
+    add_user = sub.add_parser("add-user")
+    add_user.add_argument("--name", required=True)
+    add_user.add_argument("--email", required=True)
 
-    data["users"].append({
-        "name": args.name,
-        "projects": []
-    })
+    list_projects = sub.add_parser("list-projects")
+    list_projects.add_argument("--user", required=True)
 
-    save_data(data)
+    # ---------------- PROJECTS ----------------
+    add_project = sub.add_parser("add-project")
+    add_project.add_argument("--user", required=True)
+    add_project.add_argument("--title", required=True)
+    add_project.add_argument("--description", required=True)
+    add_project.add_argument("--due_date", required=True)
 
-    console.print(f"[green]User {args.name} added[/green]")
+    # ---------------- TASKS ----------------
+    add_task = sub.add_parser("add-task")
+    add_task.add_argument("--project", required=True)
+    add_task.add_argument("--title", required=True)
 
-elif args.command == "list-users":
+    complete_task = sub.add_parser("complete-task")
+    complete_task.add_argument("--project", required=True)
+    complete_task.add_argument("--task", required=True)
+
+    # ===================== COMMAND DEFINITIONS =====================
+    delete_user = sub.add_parser("delete-user")
+    delete_user.add_argument("--name", required=True)
+
+    delete_project = sub.add_parser("delete-project")
+    delete_project.add_argument("--user", required=True)
+    delete_project.add_argument("--title", required=True)
+
+    delete_task = sub.add_parser("delete-task")
+    delete_task.add_argument("--project", required=True)
+    delete_task.add_argument("--task", required=True)
+
+    update_user = sub.add_parser("update-user")
+    update_user.add_argument("--name", required=True)
+    update_user.add_argument("--email", required=True)
+
+    update_project = sub.add_parser("update-project")
+    update_project.add_argument("--project", required=True)
+    update_project.add_argument("--description", required=True)
+    update_project.add_argument("--due_date", required=True)
+
+    update_task = sub.add_parser("update-task")
+    update_task.add_argument("--project", required=True)
+    update_task.add_argument("--task", required=True)
+    update_task.add_argument("--status", required=True)
+
+    args = parser.parse_args()
+
+    if not args.command:
+        print("[bold cyan]Project Management CLI[/bold cyan]")
+        print("This project manages users, projects, and project tasks from the terminal.")
+        print("Use the commands below to create users, add projects, add tasks, complete tasks, update data, and delete entries.")
+        parser.print_help()
+        return
 
     data = load_data()
 
-    for user in data["users"]:
-        console.print(f"- {user['name']}")
-elif args.command == "add-project":
+    # ---------------- LOGIC ----------------
+    if args.command == "add-user":
+        data["users"].append({
+            "name": args.name,
+            "email": args.email,
+            "projects": []
+        })
 
-    data = load_data()
+        save_data(data)
+        print(f"[green]User {args.name} created[/green]")
 
-    for user in data["users"]:
+    elif args.command == "add-project":
+        user = find_user(data, args.user)
 
-        if user["name"] == args.user:
+        if not user:
+            print("[red]User not found[/red]")
+            return
 
-            user["projects"].append({
-                "title": args.title,
-                "tasks": []
-            })
+        user["projects"].append({
+            "title": args.title,
+            "description": args.description,
+            "due_date": args.due_date,
+            "tasks": []
+        })
 
-            save_data(data)
+        save_data(data)
+        print(f"[green]Project '{args.title}' added[/green]")
 
-            console.print(f"[green]Project '{args.title}' added[/green]")
+    elif args.command == "list-projects":
+        user = find_user(data, args.user)
 
-            break
-elif args.command == "list-projects":
+        if user:
+            print(f"\n[bold]{user['name']} Projects:[/bold]")
+            for p in user["projects"]:
+                print(f"- {p.get('title', 'Unknown')} ({p.get('due_date', 'No date')})")
 
-    data = load_data()
+    elif args.command == "add-task":
+        for u in data["users"]:
+            for p in u["projects"]:
+                if p["title"] == args.project:
+                    p["tasks"].append({
+                        "title": args.title,
+                        "status": "pending"
+                    })
 
-    for user in data["users"]:
+        save_data(data)
+        print("[green]Task added[/green]")
 
-        if user["name"] == args.user:
+    elif args.command == "complete-task":
+        for u in data["users"]:
+            for p in u["projects"]:
+                for t in p["tasks"]:
+                    if t["title"] == args.task:
+                        t["status"] = "done"
 
-            console.print(
-                f"\n{user['name']}'s Projects:"
-            )
+        save_data(data)
+        print("[green]Task completed[/green]")
 
+    elif args.command == "delete-user":
+        data["users"] = [u for u in data["users"] if u["name"] != args.name]
+        save_data(data)
+        print("User deleted")
+
+    elif args.command == "delete-task":
+        for user in data["users"]:
             for project in user["projects"]:
+                if project["title"] == args.project:
+                    project["tasks"] = [
+                        t for t in project["tasks"]
+                        if t["title"] != args.task
+                    ]
 
-                console.print(
-                    f"[green]- {project['title']}[/green]"
-                )
+        save_data(data)
+        print("Task deleted")
 
-            break
-elif args.command == "add-task":
+    elif args.command == "update-user":
+        for user in data["users"]:
+            if user["name"] == args.name:
+                user["email"] = args.email
 
-    data = load_data()
+        save_data(data)
+        print("User updated")
 
-    for user in data["users"]:
+    elif args.command == "update-project":
+        for user in data["users"]:
+            for project in user["projects"]:
+                if project["title"] == args.project:
+                    project["description"] = args.description
+                    project["due_date"] = args.due_date
 
-        for project in user["projects"]:
+        save_data(data)
+        print("Project updated")
 
-            if project["title"] == args.project:
-
-                project["tasks"].append({
-                    "title": args.title,
-                    "completed": False
-                })
-
-                save_data(data)
-
-                console.print("[green]Task added successfully[/green]")
-
-                break
-elif args.command == "complete-task":
-
-    data = load_data()
-
-    for user in data["users"]:
-
-        for project in user["projects"]:
-
-            if project["title"] == args.project:
-
+    elif args.command == "update-task":
+        for user in data["users"]:
+            for project in user["projects"]:
                 for task in project["tasks"]:
-
                     if task["title"] == args.task:
+                        task["status"] = args.status
 
-                        task["completed"] = True
+        save_data(data)
+        print("Task updated")
 
-                        save_data(data)
 
-                        console.print("[green]Task marked as complete[/green]")
-
-                        break
+if __name__ == "__main__":
+    main()
