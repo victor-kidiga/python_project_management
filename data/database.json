@@ -2,45 +2,123 @@
     "users": [
         {
             "name": "Alex",
+            "email": "alex@gmail.com",
             "projects": [
                 {
                     "title": "CLI Tool",
+                    "description": "Test",
+                    "due_date": "2026-01-01",
                     "tasks": [
                         {
-                            "title": "Build CLI structure",
-                            "completed": true
+                            "title": "Setup project structure",
+                            "status": "done"
                         },
                         {
-                            "title": "Build CLI structure",
-                            "completed": false
+                            "title": "Implement argparse CLI",
+                            "status": "pending"
+                        },
+                        {
+                            "title": "Setup project structure",
+                            "status": "done"
+                        },
+                        {
+                            "title": "Build CLI commands",
+                            "status": "pending"
+                        },
+                        {
+                            "title": "Connect JSON storage",
+                            "status": "pending"
                         }
                     ]
                 }
             ]
         },
         {
-            "name": "Alex",
-            "projects": []
-        },
-        {
-            "name": "Alex",
-            "projects": []
-        },
-        {
-            "name": "Alex",
-            "projects": []
-        },
-        {
             "name": "Sarah",
-            "projects": []
+            "email": "sarah@gmail.com",
+            "projects": [
+                {
+                    "title": "Data Analysis",
+                    "description": "Pandas project",
+                    "due_date": "2026-03-01",
+                    "tasks": [
+                        {
+                            "title": "Load dataset",
+                            "status": "done"
+                        },
+                        {
+                            "title": "Clean data",
+                            "status": "pending"
+                        },
+                        {
+                            "title": "Load dataset",
+                            "status": "pending"
+                        },
+                        {
+                            "title": "Clean missing values",
+                            "status": "pending"
+                        },
+                        {
+                            "title": "Visualize data",
+                            "status": "pending"
+                        }
+                    ]
+                },
+                {
+                    "title": "ML Model",
+                    "description": "AI project",
+                    "due_date": "2026-04-01",
+                    "tasks": [
+                        {
+                            "title": "Train model",
+                            "status": "done"
+                        },
+                        {
+                            "title": "Evaluate accuracy",
+                            "status": "pending"
+                        },
+                        {
+                            "title": "Train model",
+                            "status": "done"
+                        },
+                        {
+                            "title": "Evaluate accuracy",
+                            "status": "pending"
+                        },
+                        {
+                            "title": "Tune hyperparameters",
+                            "status": "pending"
+                        }
+                    ]
+                },
+                {
+                    "title": "API Service",
+                    "description": "FastAPI backend",
+                    "due_date": "2026-05-01",
+                    "tasks": [
+                        {
+                            "title": "Create endpoints",
+                            "status": "done"
+                        },
+                        {
+                            "title": "Test API",
+                            "status": "pending"
+                        }
+                    ]
+                }
+            ]
         },
         {
-            "name": "John",
-            "projects": []
-        },
-        {
-            "name": "Alex",
-            "projects": []
+            "name": "Alice",
+            "email": "alice@example.com",
+            "projects": [
+                {
+                    "title": "App",
+                    "description": "Build app",
+                    "due_date": "2026-12-31",
+                    "tasks": []
+                }
+            ]
         }
     ]
 }
